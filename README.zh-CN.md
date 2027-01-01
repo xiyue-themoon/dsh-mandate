@@ -102,3 +102,7 @@ node p1/dispatch.mjs --dry-run --task tasks/inbox/T9-chart-spec.json
 ## Issue
 
 我们会按日程安排酌情处理 issue —— 感谢耐心。
+
+## License
+
+[MIT](LICENSE)

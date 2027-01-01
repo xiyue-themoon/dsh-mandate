@@ -104,3 +104,7 @@ the reference copy of the official dsh package set, and internal design notes.
 ## Issues
 
 We will get to issues as our schedule allows — thank you for your patience.
+
+## License
+
+[MIT](LICENSE)
