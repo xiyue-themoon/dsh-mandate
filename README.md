@@ -33,7 +33,7 @@ p2-deploy/      Deployment: installer, launcher, dsh plugin bundles, dsh profile
 p3-acceptance/  Acceptance layer: session-log replay (runlog.py), telemetry probe
 p4-workflow/    Production workflow: the task-in → deliverable-out step list
 p5-guide/       Guidance & domain: corpus contract, guidance statements, one-page operation card skill
-skills/         Standalone skills shipped with the skeleton (evidence-chain)
+skills/         Standalone skills shipped with the skeleton (evidence-chain, core-files)
 scripts/        Helper scripts (official package fetch, module triage)
 ```
 
@@ -53,7 +53,22 @@ scripts/        Helper scripts (official package fetch, module triage)
 | `p4-workflow/` | the ten-step production workflow (intake → evidence → chart/slides → final check → delivery) |
 | `p5-guide/` | corpus contract + checker, guidance statements (`guidance.json`), one-page operation card skill (`skills/ppa-operation-card/`) |
 | `skills/evidence-chain/` | evidence-chain skill: how to source, quote and verify numbers and citations |
+| `skills/core-files/` | core-files skill: the five core-file slots, where they live, who may write them, how they are read |
 | `scripts/` | `fetch-refs.sh` (verify/fetch the official dsh package set) · `s1-triage.py` (package-set triage) |
+
+## Core-file templates (five slots)
+
+Five domain-neutral templates ship in `p2-deploy/ppa-core/`. Where they go once installed:
+
+| Template | Target slot |
+|:--|:--|
+| `persona.md` | `~/.dsh/core/persona.md` — Soul: behaviour principles and red lines |
+| `user.md` | `~/.dsh/core/user.md` — user profile |
+| `prefs.md` | `~/.dsh/core/prefs.md` — interaction preferences |
+| `memory.workspace.md` | `<workspace>/.dsh/core/memory.md` — workspace memory |
+| `workspace-AGENTS.md` | `<workspace>/AGENTS.md` — execution boundary and tool limits |
+
+How these five are read, written and versioned: `skills/core-files/SKILL.md`.
 
 ## Requirements
 
@@ -86,6 +101,6 @@ the Inno Setup installer and launcher.
 Not included: the domain skill pack (skills beyond `ppa-operation-card` and `evidence-chain`),
 the reference copy of the official dsh package set, and internal design notes.
 
-## Contributing / issues
+## Issues
 
-Open an issue for bugs or questions; pull requests welcome.
+We will get to issues as our schedule allows — thank you for your patience.

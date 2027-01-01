@@ -32,7 +32,7 @@ p2-deploy/      部署自举：安装器、启动器、dsh 插件包、dsh profi
 p3-acceptance/  验收层：会话日志回放（runlog.py）、遥测探针
 p4-workflow/    生产工作流：任务进 → 交付件出的工序段
 p5-guide/       引导与领域：语料契约、引导语料、一页操作卡 skill
-skills/         随骨架附带的独立 skill（evidence-chain）
+skills/         随骨架附带的独立 skill（evidence-chain、core-files）
 scripts/        辅助脚本（官方包集拉取、模块分诊）
 ```
 
@@ -46,13 +46,28 @@ scripts/        辅助脚本（官方包集拉取、模块分诊）
 | `p2-deploy/dsh-plugins/slide-layout/` | 能力包：`ppa_slide_build` / `ppa_chart_build`、核心文件 system-prompt section、核心文件写守卫、备选池、manifest 索引、账本；8 个测试文件 |
 | `p2-deploy/dsh-plugins/hooks/` | 会话钩子（首次引导、每次提示重读 md 上下文） |
 | `p2-deploy/profile/` | dsh profile 补丁（`cordis.patch.yml`）、预设 `ppa-plant-protection` |
-| `p2-deploy/ppa-core/` | 领域无关的模板：`persona.md` · `user.md` · `prefs.md` · `memory.workspace.md` · `workspace-AGENTS.md` |
+| `p2-deploy/ppa-core/` | 核心文件模板（五槽）：`persona.md` · `user.md` · `prefs.md` · `memory.workspace.md` · `workspace-AGENTS.md` |
 | `p3-acceptance/runlog.py` | 把 dsh 会话日志（`session.v4.jsonl.zstd`）渲染成人可读回放 |
 | `p3-acceptance/telemetry-probe/` | 会话遥测采集 |
 | `p4-workflow/` | 十道工序（接任务 → 依据 → 图表/幻灯片 → 可信度终检 → 交付） |
 | `p5-guide/` | 语料契约 + 校验器、引导语料（`guidance.json`）、一页操作卡 skill（`skills/ppa-operation-card/`） |
 | `skills/evidence-chain/` | 证据链 skill：数字与引用怎么取证、怎么引、怎么核 |
+| `skills/core-files/` | 核心文件 skill：五槽落点、谁可写、怎么读、怎么改 |
 | `scripts/` | `fetch-refs.sh`（校验 / 拉取官方 dsh 包集）· `s1-triage.py`（包集分诊） |
+
+## 核心文件模板（五槽）
+
+五份领域无关的模板在 `p2-deploy/ppa-core/`。装好后的落点：
+
+| 模板 | 落点 |
+|:--|:--|
+| `persona.md` | `~/.dsh/core/persona.md` —— Soul：行为原则与红线 |
+| `user.md` | `~/.dsh/core/user.md` —— 用户画像 |
+| `prefs.md` | `~/.dsh/core/prefs.md` —— 交互偏好 |
+| `memory.workspace.md` | `<workspace>/.dsh/core/memory.md` —— 工作区记忆 |
+| `workspace-AGENTS.md` | `<workspace>/AGENTS.md` —— 执行权限与工具边界 |
+
+这五槽怎么读、谁能写、怎么版本化：见 `skills/core-files/SKILL.md`。
 
 ## 环境要求
 
@@ -84,6 +99,6 @@ node p1/dispatch.mjs --dry-run --task tasks/inbox/T9-chart-spec.json
 不在本仓内：领域 skill 包（`ppa-operation-card` 与 `evidence-chain` 之外的 skill）、
 官方 dsh 包集的参照副本、内部设计笔记。
 
-## 参与
+## Issue
 
-提 issue 报 bug 或提问；欢迎 pull request。
+我们会按日程安排酌情处理 issue —— 感谢耐心。
