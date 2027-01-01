@@ -1,0 +1,16 @@
+[
+  {
+    "entry_path": "entries/sample-entry.md",
+    "meta": {
+      "discipline": "植物保护学",
+      "source": "合成样本（C2 正极，不含真实语料）",
+      "obtained": "手写",
+      "license": "内部合成样本，不对外分发",
+      "entered_by": "Builder"
+    },
+    "graded_by": {
+      "ruler": "ACC-corpus-meta-v1",
+      "result": "PASS"
+    }
+  }
+]

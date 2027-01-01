@@ -1,0 +1,14 @@
+{
+  "spec_version": "1.0",
+  "kind": "line",
+  "title": "学习率衰减对比：每轮训练损失",
+  "x": { "column": "epoch", "label": "训练轮次 (epoch)", "scale": "linear" },
+  "y": { "column": "loss", "label": "损失 (0.5·MSE，对数轴)", "scale": "log" },
+  "series": {
+    "column": "series",
+    "include": ["fixed_eta", "decay_eta"],
+    "labels": { "fixed_eta": "固定 η = 0.1", "decay_eta": "衰减 η（每 50 轮 ×0.7）" }
+  },
+  "style": { "width_in": 7, "height_in": 4.2, "dpi": 160, "grid": true },
+  "source": { "input": "lr-decay-loss.csv", "input_sha256": "c1b1c479bdbdd0b1f0d16fcb300d6d69eb6d5139b8c005bed9be401018a7133a" }
+}

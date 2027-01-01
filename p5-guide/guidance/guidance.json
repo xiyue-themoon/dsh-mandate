@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "note": "C3 引导语料（P8 经验可关）。switch=null 的 segment 属任务引导（常驻）；其余属架构引导（只在改配置时出现，可一键关）。",
+  "switches": [
+    {
+      "id": "exp.numbers-from-data",
+      "default": true,
+      "downstream_dependencies": 0,
+      "readout": "",
+      "label": "数值只能来自数据文件或工具返回值"
+    },
+    {
+      "id": "exp.tools-for-assets",
+      "default": true,
+      "downstream_dependencies": 0,
+      "readout": "",
+      "label": "图表与幻灯片走 ppa_chart_build / ppa_slide_build"
+    }
+  ],
+  "segments": [
+    {
+      "id": "arch.numbers-from-data",
+      "kind": "architecture",
+      "switch": "exp.numbers-from-data",
+      "text": "这条约束写在 mandate 模式的 persona 前缀里（preset ppa-plant-protection → plugins.persona.config.prefix），由 agent loop 拼进每次请求的 system prompt。它的作用：数值只能来自用户提供的数据文件或工具返回值，不自行编造。关掉后 system prompt 不再带这句话，数值的来源不再被约束。"
+    },
+    {
+      "id": "arch.tools-for-assets",
+      "kind": "architecture",
+      "switch": "exp.tools-for-assets",
+      "text": "这一条同样写在 persona 前缀里。它把图表与幻灯片指到 ppa_chart_build / ppa_slide_build 两个工具。关掉后 system prompt 不再指定这两个工具，生成路径由模型自行决定。"
+    },
+    {
+      "id": "task.start-here",
+      "kind": "task",
+      "switch": null,
+      "text": "把数据文件放进工作区，说明你要的图或幻灯片，结果落在输出目录。"
+    }
+  ]
+}

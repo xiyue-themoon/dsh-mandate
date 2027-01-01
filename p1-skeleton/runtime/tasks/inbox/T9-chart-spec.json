@@ -1,0 +1,9 @@
+{
+  "task_id": "T9-chart-spec",
+  "task_type": "chart",
+  "input": "tasks/in/lr-decay-loss.csv",
+  "out_dir": "tasks/out",
+  "accept": "ACC-chart-restore-v1#L3",
+  "tools": ["read"],
+  "deliver": "chart-spec"
+}

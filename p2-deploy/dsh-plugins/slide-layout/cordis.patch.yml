@@ -1,0 +1,47 @@
+# PPA slide-layout bundle layer.
+# Loaded after every official bundle layer; the plugin lives outside the dsh
+# repository, so nothing here requires an official source change.
+
+- insert:
+    - id: ppa-slide-layout
+      name: '@ppa/slide-layout'
+
+    # S3-5 (option A): observation-only outbound ledger. Writes one receipt line
+    # per finished turn; never blocks or rewrites a request.
+    # Receipt location: settings.receiptsDir, else PPA_RECEIPTS_DIR, else <cwd>/.ppa/receipts.
+    # Production location is still undecided (see the S3 run log, "未做动作").
+    - id: ppa-outbound-ledger
+      name: '@ppa/slide-layout/ledger'
+
+    # S5-4 follow-up: a skill directory that lost its SKILL.md is dropped from the
+    # catalog SILENTLY by skill-filesystem (it only warns per skill ROOT). This row
+    # contributes a runtime-context entry -- empty when healthy -- plus a
+    # ppa_skill_health tool, so the breakage is visible from the host side instead
+    # of depending on the model noticing the catalog shrank.
+    - id: ppa-skill-health
+      name: '@ppa/slide-layout/skill-health'
+
+    # D 段 (2026-12-16): R1 日志文件组索引生成器 —— ppa_manifest_build 工具
+    # （<workspace>/.dsh/manifest.jsonl；逻辑归并，物理文件原地不动；来源见 manifest.js 头注）
+    - id: ppa-core-manifest
+      name: '@ppa/slide-layout/manifest'
+
+    # 2026-12-17 立项：abort_on_summary_failure —— 压缩总结失败时硬停本轮（不静默继续）
+    # （监听 compaction/summary-error → 下一 agent/pre-step 返回 reject；详见 summary-abort.js 头注）
+    - id: ppa-summary-abort
+      name: '@ppa/slide-layout/summary-abort'
+
+    # 核心文件五槽住 system-prompt 层 —— section provider 每次装配
+    # 从磁盘重读（dsh-system-prompt 支持函数式 text；详见 core-prompt.js 头注）
+    - id: ppa-core-prompt
+      name: '@ppa/slide-layout/core-prompt'
+
+    # 阶段 4 · R4 写权限 + 审计行（2026-12-17）：核心文件五槽的 write/edit 走 tools/pre-execute
+    # 的 ask（UI 授权卡），每次命中落一行审计（core-guard.js 头注）
+    - id: ppa-core-guard
+      name: '@ppa/slide-layout/core-guard'
+
+    # 阶段 4 · R3 备选池（2026-12-17）：候选生成 + 状态机 + 采纳通道
+    # （ppa_pool_propose / ppa_pool_list / ppa_pool_decide；decide 走 ask，采纳落核心槽 + commit）
+    - id: ppa-pool
+      name: '@ppa/slide-layout/pool'

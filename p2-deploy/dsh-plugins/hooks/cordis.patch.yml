@@ -1,0 +1,14 @@
+# PPA hooks bundle layer (dsh tuning / stage B).
+# Mounts the official experimental Claude-code hook bridge so a UserPromptSubmit
+# command hook can re-read the workspace md files on every prompt
+# (agent-instructions only reads once per session, see S2-chain "defects").
+#
+# The two packages are vendored from D:/deepseek-harness-master/packages/experimental
+# at version 0.2.2-rc.5 (the installed app version); they are not shipped in the
+# release asar, so they ride in this profile-local bundle instead.
+
+- insert:
+    - id: ppa-hooks
+      name: '@deepseek-ai/dsh-hooks-claude-code'
+      config:
+        configPath: '%USERPROFILE%/.dsh/profiles/desktop/bundles/ppa-hooks/hooks.json'

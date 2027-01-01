@@ -1,0 +1,35 @@
+[
+  {
+    "stem": "d2l-loss-log",
+    "csv_path": "p2-deploy/stage/tasks/in/lr-decay-loss.csv",
+    "spec": {
+      "title": "Training loss vs epoch (log scale)",
+      "x": { "column": "epoch", "label": "epoch", "scale": "linear" },
+      "y": { "column": "loss", "label": "loss", "scale": "log" },
+      "series": { "column": "series", "include": ["fixed_eta", "decay_eta"] },
+      "style": { "grid": true, "dpi": 160 }
+    }
+  },
+  {
+    "stem": "d2l-weight-linear",
+    "csv_path": "p2-deploy/stage/tasks/in/lr-decay-loss.csv",
+    "spec": {
+      "title": "Weight w vs epoch",
+      "x": { "column": "epoch", "label": "epoch", "scale": "linear" },
+      "y": { "column": "w", "label": "w", "scale": "linear" },
+      "series": { "column": "series", "include": ["fixed_eta", "decay_eta"] },
+      "style": { "grid": true, "dpi": 160 }
+    }
+  },
+  {
+    "stem": "d2l-eta-schedule",
+    "csv_path": "p2-deploy/stage/tasks/in/lr-decay-loss.csv",
+    "spec": {
+      "title": "Learning rate schedule vs epoch",
+      "x": { "column": "epoch", "label": "epoch", "scale": "linear" },
+      "y": { "column": "eta", "label": "eta", "scale": "linear" },
+      "series": { "column": "series", "include": ["fixed_eta", "decay_eta"] },
+      "style": { "grid": true, "dpi": 160 }
+    }
+  }
+]

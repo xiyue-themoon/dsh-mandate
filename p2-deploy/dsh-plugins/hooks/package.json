@@ -1,0 +1,20 @@
+{
+  "name": "@ppa/hooks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PPA hooks bundle (dsh tuning / stage B): mounts the official experimental hook bridge (dsh-hooks-claude-code + dsh-hook-protocol, vendored 0.2.2-rc.5) and a UserPromptSubmit md-context hook.",
+  "author": "xiyue-themoon",
+  "license": "MIT",
+  "type": "module",
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-hook-protocol": "file:./vendor/dsh-hook-protocol",
+    "@deepseek-ai/dsh-hooks-claude-code": "file:./vendor/dsh-hooks-claude-code"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@ppa/hooks": "file:./bundles/ppa-hooks",
+    "@ppa/slide-layout": "file:./bundles/ppa-slide-layout"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@ppa/slide-layout",
+        "@ppa/hooks"
+      ]
+    }
+  }
+}

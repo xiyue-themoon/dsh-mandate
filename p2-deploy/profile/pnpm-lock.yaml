@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@ppa/slide-layout':
+        specifier: file:./bundles/ppa-slide-layout
+        version: file:bundles/ppa-slide-layout
+
+packages:
+
+  '@ppa/slide-layout@file:bundles/ppa-slide-layout':
+    resolution: {directory: bundles/ppa-slide-layout, type: directory}
+
+snapshots:
+
+  '@ppa/slide-layout@file:bundles/ppa-slide-layout': {}

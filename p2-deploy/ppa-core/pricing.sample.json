@@ -1,0 +1,11 @@
+{
+  "currency": "CNY",
+  "unit": "per_1m_tokens",
+  "band": "peak",
+  "fetched_at": "2026-10-29",
+  "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+  "note": "Copied 2026-12-18 from longtask-BuilderOnly/params/models.yaml (fetched_at 2026-10-29, band=peak per 用户 2026-10-29 裁). Re-fetch the official page before changing prices; a missing or broken file is fail-open (cost_cny is simply omitted).",
+  "models": {
+    "deepseek-flash": { "cache_hit": 0.04, "cache_miss": 2.0, "output": 8.0 }
+  }
+}

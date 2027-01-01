@@ -1,0 +1,4 @@
+# Build outputs: staging tree (~640 MB) and the installer binary (~143 MB).
+# Neither belongs in git; the deliverable lives outside the repo (see README §四).
+stage/
+dist/

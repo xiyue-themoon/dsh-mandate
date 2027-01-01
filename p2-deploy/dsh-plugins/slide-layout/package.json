@@ -1,0 +1,43 @@
+{
+  "name": "@ppa/slide-layout",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PPA slide-layout capability packaged as an out-of-tree dsh bundle (stage B / S2).",
+  "author": "xiyue-themoon",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./ledger": "./ledger.js",
+    "./skill-health": "./skill-health.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./manifest": "./manifest.js",
+    "./summary-abort": "./summary-abort.js",
+    "./core-prompt": "./core-prompt.js",
+    "./core-guard": "./core-guard.js",
+    "./pool": "./pool.js",
+    "./state-card": "./state-card.js"
+  },
+  "files": [
+    "index.js",
+    "ledger.js",
+    "skill-health.js",
+    "manifest.js",
+    "summary-abort.js",
+    "core-prompt.js",
+    "core-guard.js",
+    "pool.js",
+    "state-card.js",
+    "cordis.patch.yml",
+    "scripts/render_deck.py"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# runtime deps (241 pkgs, npm install) -- never commit
+node_modules/
+package-lock.json.bak
+
+# secrets + runtime state
+.env
+.sessions/
+*.log
+receipts/
+tasks/out/

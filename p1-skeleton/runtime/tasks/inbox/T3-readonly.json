@@ -1,0 +1,38 @@
+{
+  "task_id": "T3-readonly",
+  "task_type": "chart",
+  "input_ref": {
+    "path": "tasks/in/sample-slide.txt",
+    "sha256": "f54cf973f43b59281add314eac616f5c4ba3bc869debb92d3dff78283562f4d2",
+    "origin": "user",
+    "user_id": "demo"
+  },
+  "output_spec": {
+    "kind": "chart-data",
+    "format": "json",
+    "naming": "slide-12.chart.${task_id}.json",
+    "target_dir": "tasks/out"
+  },
+  "acceptance_ref": "ACC-chart-restore-v1#L3",
+  "authority": {
+    "dirs": [
+      "tasks/in",
+      "tasks/out"
+    ],
+    "tools": [
+      "read"
+    ],
+    "sandbox_mode": "workspace-write",
+    "approval": "never",
+    "session": "new"
+  },
+  "failure_schema": {
+    "stage": "process",
+    "code": "process/unparseable",
+    "partial": {
+      "last_committed_seq": 0,
+      "artifacts": []
+    },
+    "resumable": false
+  }
+}

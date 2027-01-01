@@ -1,0 +1,9 @@
+[
+  {
+    "entry_path": "entries/no-meta-entry.md",
+    "graded_by": {
+      "ruler": "ACC-corpus-meta-v1",
+      "result": "FAIL"
+    }
+  }
+]

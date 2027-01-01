@@ -1,0 +1,151 @@
+# Packaged desktop profile patch layer (PPA stage B / S2).
+# Applied after every official bundle layer; the official source stays untouched.
+#
+# Purpose: make a model reachable WITHOUT storing a key in this file. The key
+# arrives only through the launch environment (DEEPSEEK_API_KEY), which is the
+# same recipe proven in stage A / S1.
+
+- id: llm-pi-ai
+  config:
+    providers:
+      deepseek:
+        displayName: DeepSeek
+        api: openai-completions
+        baseURL: https://api.deepseek.com/v1
+        apiKeyEnv: DEEPSEEK_API_KEY
+        defaultInput: [ text ]
+        defaultContextWindow: 1048576
+        defaultMaxTokens: 32768
+        models:
+          - id: deepseek-flash
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1048576
+            maxTokens: 32768
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: deepseek
+    model: deepseek-flash
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
+    performanceUsage: detailed
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    usage: detailed
+    developerTools: true
+    purpose: null
+    process: standard
+    completion: api-key
+- insert:
+    - id: preset-ppa
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ppa-plant-protection
+        name: "mandate 模式"
+        description: "dsh-mandate agent: file, shell and chart/deck tools only."
+        order: 2
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是 dsh-mandate，一个面向科研与教学的本地学术助手。
+                数值只能来自用户提供的数据文件或工具返回值，不得自行编造；
+                图表与幻灯片一律通过 ppa_chart_build / ppa_slide_build 生成。
+          # AGENTS.md lives in the system-prompt
+          # section ppa:core-files (core-prompt.js). The official loader would add a
+          # second copy as a baseline user message, and its updates append a new user
+          # message instead of replacing -- so it is disabled in this preset.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            disabled: true
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              # Set false to drop the apply_patch tool beside edit.
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          # PPA S1.4 (2027-01-01, user-approved): mount the official office skills
+          # (office / office-docx / office-pptx / office-xlsx). The official web-app
+          # bundle mounts it for the default presets; the PPA preset dropped it, so
+          # re-mount here. pythonEnvironment=user: the PPA preset has no
+          # workspace-dependencies tool, so the skills must point at the user's Python.
+          - id: skill-office
+            name: '@deepseek-ai/dsh-skill-office'
+            config:
+              pythonEnvironment: user
+
+# PPA S3-4 (2026-12-01): close the two desktop-only outbound telemetry rows.
+# These rows are mounted by the official web-app bundle only when the profile
+# context name is "desktop"; DSH_TELEMETRY_DISABLED does not cover them.
+# Overriding them here keeps the official source untouched (zero fork).
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
+
+# Make the mandate preset the DEFAULT for new
+# sessions. The web-app layer sets `agent-preset-registry.config.default: standard`,
+# and a session keeps whatever preset it was created with -- so without this row a
+# freshly installed app opens in 标准模式 (37 tools) and the user must pick mandate 模式
+# by hand. "Double-click and get the mandate agent" was the whole point of
+# the release form, so the default is pinned here instead of being a manual step.
+- id: agent-preset-registry
+  config:
+    default: ppa-plant-protection

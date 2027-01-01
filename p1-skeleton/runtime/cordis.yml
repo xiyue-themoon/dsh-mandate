@@ -1,0 +1,169 @@
+# Generated from @deepseek-ai/dsh-sdk-minimal cordis.patch.yml (0.2.2-rc.3), flattened to a root entry list.
+# Root include document = plain entry list; the patch form ('- insert:') only applies over an empty tree and loads nothing.
+#
+# PPA note: dsh-sdk-app injects `cmdlineArgs` / `appExit` / `appReady`. Those are
+# launcher-owned slots, NOT config entries — @deepseek-ai/dsh-cmdline is a library
+# (`provideCmdline`), so adding it here resolves to "not a plugin". p1-host.mjs
+# provides them in boot()'s prepare hook; boot through ./p1-host.mjs, not through
+# the published dsh-jsonrpc-agent bin.
+
+- id: sdk-app-startup
+  name: '@deepseek-ai/dsh-sdk-app'
+  config:
+    profile: sdk-minimal
+- id: sdk-jsonrpc-server
+  name: '@deepseek-ai/dsh-sdk-jsonrpc-server'
+  inject: [sdkAppStartup, loader]
+  config:
+    maxTokensAsSuccess: false
+- id: deepseek-llm-api-extensions
+  name: '@deepseek-ai/dsh-deepseek-llm-api-extensions'
+- id: session-log-deepseek
+  name: '@deepseek-ai/dsh-session-log-deepseek'
+- id: plugin-package-inventory-deepseek
+  name: '@deepseek-ai/dsh-plugin-package-inventory-deepseek'
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    defaultContextWindow: !!js Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)
+    streamIdleTimeoutMs: 172800000
+- id: sandbox
+  name: '@deepseek-ai/dsh-sandbox-local'
+# Shared projection registry: sandbox-policy and terminal-bash fold
+# sandbox-mode state through its units and require it as a hard injection.
+- id: filesystem
+  name: '@deepseek-ai/dsh-fs-local'
+- id: attachment-local
+  name: '@deepseek-ai/dsh-attachment-local'
+- id: tool-fs
+  name: '@deepseek-ai/dsh-tool-fs'
+  config:
+    # PPA authority pin (W2-S4b): tool registration is driven by the 委任书
+    # authority.tools list through env flags set by p1/dispatch.mjs. A tool the
+    # delegation does not grant is never registered, so it cannot be called --
+    # stronger than a post-hoc filter.
+    # NOTE: agent-level `tools.restrict({allow})` was tried first and had no
+    # observable effect on 0.2.2-rc.3 (visible set unchanged at t0/t+200ms/t+1000ms).
+    read: !!js process.env.PPA_TOOL_READ === '1'
+    readImage: !!js process.env.PPA_TOOL_READ_IMAGE === '1'
+    write: !!js process.env.PPA_TOOL_WRITE === '1'
+    edit: !!js process.env.PPA_TOOL_EDIT === '1'
+- id: working-directory
+  name: '@deepseek-ai/dsh-working-directory'
+- id: tool-working-directory
+  name: '@deepseek-ai/dsh-tool-working-directory'
+- id: session-projection
+  name: '@deepseek-ai/dsh-session-projection'
+- id: token-meter
+  name: '@deepseek-ai/dsh-token-meter'
+- id: compaction-basic
+  name: '@deepseek-ai/dsh-compaction-basic'
+- id: image-offload
+  name: '@deepseek-ai/dsh-compaction-image-offload'
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  config:
+    # PPA: the deployed standing mode. Writes inside workspaceRoot pass; a
+    # write outside it escalates and asks the platform approver, which is the
+    # only real trigger for the SDK `approval/request` path.
+    mode: workspace-write
+    workspaceRoot: !!js process.cwd()
+
+- id: user-approval
+  name: '@deepseek-ai/dsh-user-approval'
+  config:
+    # `ask` routes each escalation to the SDK client (InitializeParams
+    # approvalRequests: true). `never` fails closed without prompting.
+    policy: ask
+- id: subprocess
+  name: '@deepseek-ai/dsh-subprocess-local'
+- id: pty
+  name: '@deepseek-ai/dsh-terminal'
+- id: terminal-bash
+  name: '@deepseek-ai/dsh-terminal-bash'
+  disabled: !!js process.platform === 'win32'
+  config:
+    timeoutMs: 300000
+- id: terminal-pwsh
+  name: '@deepseek-ai/dsh-terminal-bash'
+  disabled: !!js process.platform !== 'win32'
+  config:
+    shellDialect: pwsh
+    timeoutMs: 300000
+# Keep the minimal agent kernel explicit: unlike dsh-base, this profile
+# owns each service row and omits every optional producer it does not use.
+- id: timer
+  name: '@deepseek-ai/cordis-plugin-timer'
+- id: llm
+  name: '@deepseek-ai/dsh-llm'
+- id: session
+  name: '@deepseek-ai/dsh-session'
+- id: session-title
+  name: '@deepseek-ai/dsh-session-title'
+  config:
+    fallbackMaxWords: 5
+    fallbackMaxBytes: 40
+    maxTitleBytes: 80
+- id: system-prompt
+  name: '@deepseek-ai/dsh-system-prompt'
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: !!js process.env.DSH_SYSTEM_PROMPT ?? 'You are a helpful software engineer assistant.'
+- id: tools
+  name: '@deepseek-ai/dsh-tools'
+- id: tool-executor-native
+  name: '@deepseek-ai/dsh-tool-executor-native'
+- id: mcp-resources
+  name: '@deepseek-ai/dsh-mcp-resources'
+- id: agent
+  name: '@deepseek-ai/dsh-agent'
+- id: llm-retry
+  name: '@deepseek-ai/dsh-llm-retry'
+- id: jobs
+  name: '@deepseek-ai/dsh-jobs-local'
+- id: agent-loop
+  name: '@deepseek-ai/dsh-agent-loop'
+  config:
+    agents: []
+- id: persistent-bash
+  name: '@deepseek-ai/dsh-tool-bash-persistent'
+  disabled: !!js process.platform === 'win32'
+  config:
+    timeoutMs: 300000
+    description: |-
+      Run commands in a bash shell
+      * When invoking this tool, the contents of the "command" parameter does NOT need to be XML-escaped.
+      * Network access depends on the task environment. Prefer configured mirrors/proxies when they are available.
+      * State is persistent across command calls and discussions with the user.
+      * To inspect a particular line range of a file, e.g. lines 10-25, try 'sed -n 10,25p /path/to/the/file'.
+      * Please avoid commands that may produce a very large amount of output.
+      * Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.
+# PPA authority pin (W2-S4): the 委任书 authority.tools set is the only tool
+# face a session may expose. This round pins it to the empty set -- the
+# worker answers from the inlined input and P4 persists the artifact. Wiring
+# authority.tools -> mounted tools is W2 follow-up, not silently granted here.
+- id: persistent-pwsh
+  name: '@deepseek-ai/dsh-tool-pwsh-persistent'
+  # PPA: shell face is granted per delegation (PPA_TOOL_SHELL). The Windows
+  # ACL sandbox is the only enforcement point for confined child processes,
+  # so this is also the only path that can raise approval/request.
+  disabled: !!js process.env.PPA_TOOL_SHELL !== '1'
+  config:
+    timeoutMs: 300000
+    description: |-
+      Run commands in a PowerShell shell
+      * When invoking this tool, the contents of the "command" parameter does NOT need to be XML-escaped.
+      * You don't have access to the internet via this tool.
+      * State is persistent across command calls and discussions with the user.
+      * Use native Windows paths (C:\...) and $env:NAME variables; this is PowerShell, not bash.
+      * Please avoid commands that may produce a very large amount of output.
+      * Please run long lived commands in the background, e.g. 'Start-Job' or start a server with Start-Process.
+- id: sessions
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: session-checkpoint-policy
+  name: '@deepseek-ai/dsh-session-checkpoint-policy'

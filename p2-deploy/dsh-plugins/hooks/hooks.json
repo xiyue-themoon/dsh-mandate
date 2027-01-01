@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"%USERPROFILE%/.dsh/profiles/desktop/bundles/ppa-hooks/hooks/sessionstart-first-run.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "task_id": "T6-bad-tool",
+  "task_type": "chart",
+  "input": "tasks/in/sample-slide.txt",
+  "out_dir": "tasks/out",
+  "accept": "ACC-chart-restore-v1#L3",
+  "tools": ["read", "nonexistent_tool"]
+}

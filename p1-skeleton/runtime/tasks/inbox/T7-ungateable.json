@@ -1,0 +1,8 @@
+{
+  "task_id": "T7-ungateable",
+  "task_type": "chart",
+  "input": "tasks/in/sample-slide.txt",
+  "out_dir": "tasks/out",
+  "accept": "ACC-chart-restore-v1#L3",
+  "tools": ["read", "working_directory"]
+}

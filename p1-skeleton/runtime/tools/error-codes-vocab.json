@@ -1,0 +1,40 @@
+{
+  "source": "错误码表（2026-12-15 增 4 码：dispatch/output-ref-forbidden · input/oversize · input/unparseable · process/spec-invalid）",
+  "updated": "2026-12-15",
+  "domains": [
+    "dispatch",
+    "input",
+    "process",
+    "output",
+    "verify"
+  ],
+  "codes": [
+    "dispatch/task_type-missing",
+    "dispatch/task_type-unknown",
+    "dispatch/task_type-unimplemented",
+    "dispatch/authority-missing",
+    "dispatch/authority-dir-outside",
+    "dispatch/authority-tool-unknown",
+    "dispatch/session-inherit-forbidden",
+    "dispatch/output-ref-forbidden",
+    "input/missing",
+    "input/unreadable",
+    "input/hash-mismatch",
+    "input/origin-unknown",
+    "input/oversize",
+    "input/unparseable",
+    "process/tool-denied",
+    "process/tool-timeout",
+    "process/child-exit-nonzero",
+    "process/unparseable",
+    "process/spec-invalid",
+    "output/ref-missing",
+    "output/authority-violation",
+    "output/locator-invalid",
+    "output/bytes-mismatch",
+    "output/write-failed",
+    "verify/acceptance-absent",
+    "verify/criterion-failed",
+    "verify/selfcheck-incomplete"
+  ]
+}
